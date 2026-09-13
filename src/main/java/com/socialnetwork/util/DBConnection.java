@@ -6,9 +6,10 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    private static final String URL = "jdbc:postgresql://localhost:5432/classic_social_network";
-    private static final String USER = "postgres";
-    private static final String PASSWORD = "ybrtnsql07"; // ⚠️ ЗАМЕНИ НА СВОЙ ПАРОЛЬ!
+    // Читаем параметры из переменных окружения (или используем значения по умолчанию)
+    private static final String URL = System.getenv().getOrDefault("DB_URL", "jdbc:postgresql://localhost:5432/classic_social_network");
+    private static final String USER = System.getenv().getOrDefault("DB_USER", "postgres");
+    private static final String PASSWORD = System.getenv().getOrDefault("DB_PASSWORD", "ybrtnsql07");
 
     public static Connection getConnection() throws SQLException {
         try {
