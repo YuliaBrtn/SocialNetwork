@@ -36,7 +36,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/social-network:latest
+          tags: ghcr.io/${{ github.repository_owner }}/socialnetwork:latest
 
       - name: Deploy to VM via SSH
         uses: appleboy/ssh-action@v1.0.3
@@ -46,11 +46,11 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
             docker login ghcr.io -u ${{ github.repository_owner }} -p ${{ secrets.GITHUB_TOKEN }}
-            docker pull ghcr.io/${{ github.repository_owner }}/social-network:latest
+            docker pull ghcr.io/${{ github.repository_owner }}/socialnetwork:latest
             docker stop social-network-app || true
             docker rm social-network-app || true
             docker run -d --name social-network-app -p 8080:8080 \
               -e DB_URL="${{ secrets.DB_URL }}" \
               -e DB_USER="${{ secrets.DB_USER }}" \
               -e DB_PASSWORD="${{ secrets.DB_PASSWORD }}" \
-              ghcr.io/${{ github.repository_owner }}/social-network:latest
+              ghcr.io/${{ github.repository_owner }}/socialnetwork:latest
